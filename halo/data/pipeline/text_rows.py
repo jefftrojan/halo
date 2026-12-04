@@ -189,12 +189,7 @@ def build_text_batch_processor(
     append_eos: bool = True,
     truncate: bool = True,
 ) -> Callable[[dict[str, list[Any]]], dict[str, list[list[int]]]]:
-    """The text row contract above, with one tokenizer call per map batch instead of one per document.
-
-    Rejected rows keep their typed sentinel at their original position so the following filter and pack see the
-    same ordered input as the row path. The tokenizer still receives each document separately: no tokens can cross
-    a document boundary.
-    """
+    """Tokenize each document separately in one call, dropping invalid rows in the same map pass."""
     eos_id = tokenizer.eos_token_id
     add_eos = append_eos and eos_id is not None
 
@@ -206,21 +201,16 @@ def build_text_batch_processor(
             if valid
             else []
         )
-        ids_by_row = dict(zip(valid, encoded, strict=True))
         input_ids, attention_masks = [], []
-        for index in range(len(texts)):
-            if index not in ids_by_row:
-                rejected = build_rejection_row()
-                input_ids.append(rejected["input_ids"])
-                attention_masks.append(rejected["attention_mask"])
-                continue
-            ids = ids_by_row[index]
+        for _, ids in zip(valid, encoded, strict=True):
             if truncate:
                 cap = max_length - 1 if add_eos else max_length
                 if len(ids) > cap:
                     ids = ids[:cap]
             if add_eos:
                 ids = ids + [eos_id]
+            if not ids:
+                continue
             input_ids.append(ids)
             attention_masks.append([1] * len(ids))
         return {"input_ids": input_ids, "attention_mask": attention_masks}

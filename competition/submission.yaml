@@ -164,4 +164,4 @@ limitations: ""     # free form: where it does not help, what it costs, what you
 # Every value under `extra` is a quoted string.
 extra:
   model: "google/gemma-4-26B-A4B-it"
-  reference_row: "gemma4-26b-a4b-sft-ep2"
+  reference_row: "gemma4-26b-a4b-data-processing-cpu16"

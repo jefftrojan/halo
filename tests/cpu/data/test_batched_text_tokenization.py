@@ -36,5 +36,20 @@ def test_batched_text_matches_row_tokenization_with_rejections_and_overflow(
     assert batched.to_dict() == baseline.to_dict()
 
 
+def test_batched_text_rejects_an_empty_corpus(tmp_path, monkeypatch):
+    tokenizer = word_level_tokenizer(["one"])
+    config = PreprocessingConfig(
+        model_name_or_path="local/word-level",
+        mode="text",
+        max_length=4,
+        num_proc=2,
+        pack_sequences=True,
+    )
+    monkeypatch.setenv("HF_DATASETS_CACHE", str(tmp_path / "datasets"))
+    monkeypatch.setenv("HALO_TEXT_TOKENIZE_BATCHED", "1")
+    with pytest.raises(ValueError, match="Every example.*dropped during tokenization"):
+        tokenize_dataset(Dataset.from_dict({"text": [""] * 256}), tokenizer, config)
+
+
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, "-v"]))

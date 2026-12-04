@@ -6,7 +6,7 @@ from collections.abc import Callable
 from typing import Any
 
 import torch
-from datasets import Dataset, Features
+from datasets import Dataset, Features, Sequence, Value
 from jinja2 import TemplateError
 from PIL import UnidentifiedImageError
 from PIL.Image import DecompressionBombError
@@ -257,19 +257,36 @@ def tokenize_dataset(
         num_proc=resolve_map_num_proc(config.num_proc),
         # Every source column goes, as at runtime: a source `labels` column would otherwise be baked as targets.
         remove_columns=list(dataset.column_names),
-        **({"batched": True, "batch_size": 128} if batched_text else {}),
-    )
-    tokenized = _drop_rejected_rows(
-        tokenized,
-        config,
-        split_name,
-        stage="tokenization",
-        cause=(
-            "a wrong field name (check conversation_field / text_field) or an "
-            "assistant_message_template that does not match the rendered assistant turn"
+        **(
+            {
+                "batched": True,
+                "batch_size": 128,
+                "features": Features({"input_ids": Sequence(Value("int64")), "attention_mask": Sequence(Value("int64"))}),
+            }
+            if batched_text
+            else {}
         ),
-        context=f"tokenization of '{split_name}' (rows over max_length={config.max_length})",
     )
+    if batched_text:
+        if len(dataset) and not len(tokenized):
+            raise ValueError(
+                f"Every example in the '{split_name}' split was dropped during tokenization "
+                f"({len(dataset)} → 0). The usual cause is a wrong text_field, not max_length={config.max_length}. "
+                "Inspect one raw example against the config."
+            )
+        report_rejected_rows(len(dataset), len(tokenized), f"tokenization of '{split_name}'")
+    else:
+        tokenized = _drop_rejected_rows(
+            tokenized,
+            config,
+            split_name,
+            stage="tokenization",
+            cause=(
+                "a wrong field name (check conversation_field / text_field) or an "
+                "assistant_message_template that does not match the rendered assistant turn"
+            ),
+            context=f"tokenization of '{split_name}' (rows over max_length={config.max_length})",
+        )
     tokenized = _bake_labels(tokenized, tokenizer, config, split_name, eos_token_ids)
     _reject_fully_masked_labels(tokenized, split_name)
     return tokenized

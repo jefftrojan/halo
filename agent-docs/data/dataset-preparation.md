@@ -77,6 +77,11 @@ Over-length rows are dropped in `chat` and `--is_vlm` mode. `--mode text` instea
 truncates each document to `--max_length` (reserving the last slot for the appended EOS), unless
 `--pack_sequences` is set.
 
+For packed raw text, `HALO_TEXT_TOKENIZE_BATCHED=1` passes 128 documents to the tokenizer per
+`Dataset.map` call and removes rejected rows in that pass. Each document still receives its own EOS,
+and surviving rows keep their order. The default is per-row tokenization; the switch has no effect on chat,
+VLM, or unpacked text bakes.
+
 If dropping empties a split the script raises and names the usual cause: a wrong
 `--conversation_field`, or an `--assistant_message_template` that does not match the rendered
 assistant turn. The same two causes are caught again after the label bake, where a probe of the first
