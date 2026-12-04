@@ -152,6 +152,18 @@ def build_chat_row_processor(
     return process_row
 
 
+def _finish_text_ids(
+    ids: list[int], max_length: int, eos_id: int | None, append_eos: bool, truncate: bool
+) -> list[int]:
+    """Apply the same document cap and trailing EOS to row and batch tokenization."""
+    add_eos = append_eos and eos_id is not None
+    if truncate:
+        cap = max_length - 1 if add_eos else max_length
+        if len(ids) > cap:
+            ids = ids[:cap]
+    return ids + [eos_id] if add_eos else ids
+
+
 def build_text_row_processor(
     tokenizer: PreTrainedTokenizer,
     max_length: int,
@@ -169,14 +181,7 @@ def build_text_row_processor(
         if not isinstance(text, str) or not text:
             return build_rejection_row()
         ids = tokenizer(text, add_special_tokens=False, truncation=False)["input_ids"]
-        add_eos = append_eos and eos_id is not None
-        # Reserve the last slot for EOS before appending, so an at/over-max_length doc keeps its EOS.
-        if truncate:
-            cap = max_length - 1 if add_eos else max_length
-            if len(ids) > cap:
-                ids = ids[:cap]
-        if add_eos:
-            ids = ids + [eos_id]
+        ids = _finish_text_ids(ids, max_length, eos_id, append_eos, truncate)
         return {"input_ids": ids, "attention_mask": [1] * len(ids)}
 
     return process_row
@@ -191,7 +196,6 @@ def build_text_batch_processor(
 ) -> Callable[[dict[str, list[Any]]], dict[str, list[list[int]]]]:
     """Tokenize each document separately in one call, dropping invalid rows in the same map pass."""
     eos_id = tokenizer.eos_token_id
-    add_eos = append_eos and eos_id is not None
 
     def process_batch(batch: dict[str, list[Any]]) -> dict[str, list[list[int]]]:
         texts = batch[text_field]
@@ -203,12 +207,7 @@ def build_text_batch_processor(
         )
         input_ids, attention_masks = [], []
         for _, ids in zip(valid, encoded, strict=True):
-            if truncate:
-                cap = max_length - 1 if add_eos else max_length
-                if len(ids) > cap:
-                    ids = ids[:cap]
-            if add_eos:
-                ids = ids + [eos_id]
+            ids = _finish_text_ids(ids, max_length, eos_id, append_eos, truncate)
             if not ids:
                 continue
             input_ids.append(ids)
