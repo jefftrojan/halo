@@ -261,7 +261,9 @@ def tokenize_dataset(
             {
                 "batched": True,
                 "batch_size": 128,
-                "features": Features({"input_ids": Sequence(Value("int64")), "attention_mask": Sequence(Value("int64"))}),
+                "features": Features(
+                    {"input_ids": Sequence(Value("int64")), "attention_mask": Sequence(Value("int64"))}
+                ),
             }
             if batched_text
             else {}

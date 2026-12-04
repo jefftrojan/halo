@@ -10,9 +10,7 @@ from tests.common.tiny_models import word_level_tokenizer
 
 
 @pytest.mark.parametrize("append_eos", [False, True])
-def test_batched_text_matches_row_tokenization_with_rejections_and_overflow(
-    tmp_path, monkeypatch, append_eos
-):
+def test_batched_text_matches_row_tokenization_with_rejections_and_overflow(tmp_path, monkeypatch, append_eos):
     tokenizer = word_level_tokenizer(["one", "two", "three", "four", "five", "six"])
     # Worker zero starts with an all-rejected writer batch; worker one contains real rows. Long rows test the
     # truncate/pack distinction and the slot reserved for EOS.
