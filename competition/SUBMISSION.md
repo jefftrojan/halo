@@ -21,6 +21,8 @@ Packed raw-text preparation now tokenizes documents in batches and drops rejecte
 
 On RTX 6000 PRO hardware, the Gemma 4 data-processing reference row ran at **3,297.7 → 4,018.6 input rows/s** (1.2186×, +21.86%). Five interleaved repeats per side used 16 pinned CPU workers and the complete FineWeb Edu `sample-10BT` text sample. The official kit judged the whole-sample point outside noise; input, packed-batch digest, cold-launch, and whole-launch checks passed. The committed [result.json](artifacts/gemma-data-processing-rtx-pro-6000/result.json) contains every repeat.
 
+An independent five-repeat run on the same hardware and final code confirmed **3,282.0 → 3,980.4 rows/s** (1.2128×), outside a 2.23% noise margin, with all checks passing. Its [confirmation result](artifacts/gemma-data-processing-rtx-pro-6000/confirmation-result.json) is included.
+
 ## How to reproduce
 
 ```bash

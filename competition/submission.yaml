@@ -162,8 +162,9 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts:
   - "competition/artifacts/gemma-data-processing-rtx-pro-6000/result.json"
+  - "competition/artifacts/gemma-data-processing-rtx-pro-6000/confirmation-result.json"
 agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
+notes: "Independent five-repeat RTX 6000 PRO confirmation on commit 6395c87f: 3282.0 to 3980.4 rows/s, 1.2128x outside a 2.23% noise margin; every input, packed-batch digest, cold-launch and whole-launch check passed. See the confirmation artifact."
 limitations: "Applies only to packed raw-text offline bakes. H200 comparison runs preserved output but fell within their wide CPU timing noise margins; no H200 gain is claimed."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
