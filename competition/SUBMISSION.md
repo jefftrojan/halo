@@ -34,6 +34,7 @@ The reference row prepares data on CPU with 16 pinned workers; the manifest allo
 ## What it builds on
 
 Nothing beyond the Halo base and its existing Hugging Face tokenizer and dataset preparation pipeline.
+OpenAI Codex (GPT-6) assisted with the implementation and benchmark orchestration.
 
 ## Limits
 
