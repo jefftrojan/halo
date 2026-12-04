@@ -23,7 +23,12 @@ from halo.data.completion_spans import (
 from halo.data.conversation import TEMPLATE_COLUMN_KNOBS, reject_unsupported_media_parts, resolve_json_value
 from halo.data.pipeline.coordinated_map import coordinated_filter, coordinated_map, resolve_map_num_proc
 from halo.data.pipeline.rejected_rows import is_valid_example, report_rejected_rows
-from halo.data.pipeline.text_rows import build_chat_row_processor, build_text_row_processor, text_render_kwargs
+from halo.data.pipeline.text_rows import (
+    build_chat_row_processor,
+    build_text_batch_processor,
+    build_text_row_processor,
+    text_render_kwargs,
+)
 from halo.data.pipeline.vlm_rows import build_vlm_history
 from halo.data.preprocessed.metadata import PreprocessingConfig
 from halo.data.turn_markers import resolve_eos_token_ids, tokenize_response_template
@@ -34,6 +39,7 @@ from halo.data.vlm_render import (
     resolve_image_token_ids,
     run_vlm_processor,
 )
+from halo.env import env_flag
 from halo.kernels.logprobs import LABEL_IGNORE_INDEX
 from halo.model_loading.model_preparation import find_generation_config
 from halo.model_loading.tokenizer_backend import install_processor_backend, resolve_tokenizer_backend
@@ -231,13 +237,27 @@ def tokenize_dataset(
         eos_token_ids = resolve_label_eos_token_ids(config, tokenizer)
 
     logger.info(f"Tokenizing {split_name} split ({len(dataset)} examples)...")
+    # The opt-in path is scoped to packed raw-text bakes: the reference Gemma data-processing workload.
+    batched_text = config.mode == "text" and config.pack_sequences and env_flag("HALO_TEXT_TOKENIZE_BATCHED")
+    processor = (
+        build_text_batch_processor(
+            tokenizer=tokenizer,
+            max_length=config.max_length,
+            text_field=config.text_field,
+            append_eos=config.append_eos,
+            truncate=not config.pack_sequences,
+        )
+        if batched_text
+        else _row_processor(config, tokenizer, eos_token_ids)
+    )
     tokenized = coordinated_map(
         dataset,
-        _row_processor(config, tokenizer, eos_token_ids),
+        processor,
         desc=f"tokenizing {split_name}",
         num_proc=resolve_map_num_proc(config.num_proc),
         # Every source column goes, as at runtime: a source `labels` column would otherwise be baked as targets.
         remove_columns=list(dataset.column_names),
+        **({"batched": True, "batch_size": 128} if batched_text else {}),
     )
     tokenized = _drop_rejected_rows(
         tokenized,

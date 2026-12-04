@@ -7,8 +7,8 @@ update this file in the same commit as the manifest, and state no number here th
 
 - Track: opt-gemma
 - Model: google/gemma-4-26B-A4B-it
-- Category (optimization tracks): sft-step-time
-- Reference row (optimization tracks): gemma4-26b-a4b-sft-ep2
+- Category (optimization tracks): data-processing
+- Reference row (optimization tracks): gemma4-26b-a4b-data-processing-cpu16
 - Best-use tracks: None claimed yet.
 - Team lead: @jefftrojan
 - Branch of the public fork that holds the final code: <!-- for example work -->

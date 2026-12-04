@@ -180,3 +180,49 @@ def build_text_row_processor(
         return {"input_ids": ids, "attention_mask": [1] * len(ids)}
 
     return process_row
+
+
+def build_text_batch_processor(
+    tokenizer: PreTrainedTokenizer,
+    max_length: int,
+    text_field: str = "text",
+    append_eos: bool = True,
+    truncate: bool = True,
+) -> Callable[[dict[str, list[Any]]], dict[str, list[list[int]]]]:
+    """The text row contract above, with one tokenizer call per map batch instead of one per document.
+
+    Rejected rows keep their typed sentinel at their original position so the following filter and pack see the
+    same ordered input as the row path. The tokenizer still receives each document separately: no tokens can cross
+    a document boundary.
+    """
+    eos_id = tokenizer.eos_token_id
+    add_eos = append_eos and eos_id is not None
+
+    def process_batch(batch: dict[str, list[Any]]) -> dict[str, list[list[int]]]:
+        texts = batch[text_field]
+        valid = [index for index, value in enumerate(texts) if isinstance(value, str) and bool(value)]
+        encoded = (
+            tokenizer([texts[index] for index in valid], add_special_tokens=False, truncation=False)["input_ids"]
+            if valid
+            else []
+        )
+        ids_by_row = dict(zip(valid, encoded, strict=True))
+        input_ids, attention_masks = [], []
+        for index in range(len(texts)):
+            if index not in ids_by_row:
+                rejected = build_rejection_row()
+                input_ids.append(rejected["input_ids"])
+                attention_masks.append(rejected["attention_mask"])
+                continue
+            ids = ids_by_row[index]
+            if truncate:
+                cap = max_length - 1 if add_eos else max_length
+                if len(ids) > cap:
+                    ids = ids[:cap]
+            if add_eos:
+                ids = ids + [eos_id]
+            input_ids.append(ids)
+            attention_masks.append([1] * len(ids))
+        return {"input_ids": input_ids, "attention_mask": attention_masks}
+
+    return process_batch
