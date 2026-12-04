@@ -15,28 +15,27 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Packed raw-text preparation now tokenizes documents in batches and drops rejected documents in the same `Dataset.map` pass. This removes a separate corpus-wide filter. The row and batch paths share EOS and truncation logic, while packed token and document-length digests remain identical to the base.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+On RTX 6000 PRO hardware, the Gemma 4 data-processing reference row ran at **3,297.7 → 4,018.6 input rows/s** (1.2186×, +21.86%). Five interleaved repeats per side used 16 pinned CPU workers and the complete FineWeb Edu `sample-10BT` text sample. The official kit judged the whole-sample point outside noise; input, packed-batch digest, cold-launch, and whole-launch checks passed. The committed [result.json](artifacts/gemma-data-processing-rtx-pro-6000/result.json) contains every repeat.
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+HALO_TEXT_TOKENIZE_BATCHED=1 python scripts/benchmarks/reference/compare.py measure gemma4-26b-a4b-data-processing-cpu16
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+The reference row prepares data on CPU with 16 pinned workers; the manifest allocates one RTX 6000 PRO node. From an empty scratch root and HF cache, the head command took 1.3 minutes, including the public tokenizer and dataset download. The same command on the base produced the same packed-batch digest.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+Nothing beyond the Halo base and its existing Hugging Face tokenizer and dataset preparation pipeline.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+The fast path is opt-in and applies only to packed raw-text offline bakes. H200 runs preserved the output but had wide CPU timing scatter and were scored within noise; no H200 speedup is claimed. The SFT step-time experiment was slower and is not part of this candidate.
 
 ## Acknowledgment
 
