@@ -38,7 +38,7 @@ OpenAI Codex (GPT-6) assisted with the implementation and benchmark orchestratio
 
 ## Limits
 
-The fast path is opt-in and applies only to packed raw-text offline bakes. H200 runs preserved the output but had wide CPU timing scatter and were scored within noise; no H200 speedup is claimed. The SFT step-time experiment was slower and is not part of this candidate.
+The fast path is opt-in and applies only to packed raw-text offline bakes. H200 runs preserved the output but had wide CPU timing scatter and were scored within noise; their [three-repeat](artifacts/gemma-data-processing-h200/three-repeat-result.json) and [five-repeat](artifacts/gemma-data-processing-h200/five-repeat-result.json) results are included, with no H200 speedup claimed. The SFT step-time experiment was slower and is not part of this candidate.
 
 ## Acknowledgment
 
