@@ -163,8 +163,16 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
 artifacts:
   - "competition/artifacts/gemma-data-processing-rtx-pro-6000/result.json"
   - "competition/artifacts/gemma-data-processing-rtx-pro-6000/confirmation-result.json"
+  - "competition/artifacts/gemma-data-processing-rtx-pro-6000/first-driver.log"
+  - "competition/artifacts/gemma-data-processing-rtx-pro-6000/first-launch-evidence.tgz"
+  - "competition/artifacts/gemma-data-processing-rtx-pro-6000/confirmation-driver.log"
+  - "competition/artifacts/gemma-data-processing-rtx-pro-6000/confirmation-launch-evidence.tgz"
   - "competition/artifacts/gemma-data-processing-h200/three-repeat-result.json"
   - "competition/artifacts/gemma-data-processing-h200/five-repeat-result.json"
+  - "competition/artifacts/gemma-data-processing-h200/three-repeat-driver.log"
+  - "competition/artifacts/gemma-data-processing-h200/three-repeat-launch-evidence.tgz"
+  - "competition/artifacts/gemma-data-processing-h200/five-repeat-driver.log"
+  - "competition/artifacts/gemma-data-processing-h200/five-repeat-launch-evidence.tgz"
 agents:
   - {name: "OpenAI Codex", model: "GPT-6"}
 notes: "Independent five-repeat RTX 6000 PRO confirmation on commit 6395c87f: 3282.0 to 3980.4 rows/s, 1.2128x outside a 2.23% noise margin; every input, packed-batch digest, cold-launch and whole-launch check passed. See the confirmation artifact."
