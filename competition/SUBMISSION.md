@@ -6,9 +6,10 @@
 - Model: openai/gpt-oss-20b
 - Category: data-processing
 - Reference row: gpt-oss-20b-data-processing-cpu16
-- Best-use tracks: None claimed yet.
+- Best-use tracks: None.
 - Team lead: @jefftrojan
 - Branch of the public fork that holds the final code: submission-gpt-oss
+- Public writeup: https://halo-memory-proof.lovable.app/writeup#opt-gpt-oss
 
 ## What changed and why
 
