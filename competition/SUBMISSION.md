@@ -6,9 +6,10 @@
 - Model: thinkingmachines/Inkling-2-Small
 - Category: data-processing
 - Reference row: inkling2-small-data-processing-cpu16
-- Best-use tracks: None claimed yet.
+- Best-use tracks: None.
 - Team lead: @jefftrojan
 - Branch of the public fork that holds the final code: submission-inkling
+- Public writeup: https://halo-memory-proof.lovable.app/writeup#opt-inkling
 
 ## What changed and why
 
