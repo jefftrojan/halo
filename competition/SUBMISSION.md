@@ -6,9 +6,10 @@
 - Model: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
 - Category: data-processing
 - Reference row: nemotron-3.5-lightning-data-processing-cpu16
-- Best-use tracks: None claimed yet.
+- Best-use tracks: None.
 - Team lead: @jefftrojan
 - Branch of the public fork that holds the final code: submission-nemotron
+- Public writeup: https://halo-memory-proof.lovable.app/writeup#opt-nemotron
 
 ## What changed and why
 
