@@ -9,9 +9,10 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: google/gemma-4-26B-A4B-it
 - Category (optimization tracks): data-processing
 - Reference row (optimization tracks): gemma4-26b-a4b-data-processing-cpu16
-- Best-use tracks: lovable (Splitframe evidence viewer; public demo URL pending).
+- Best-use tracks: lovable ([public Splitframe demo](https://halo-memory-proof.lovable.app)).
 - Team lead: @jefftrojan
 - Branch of the public fork that holds the final code: `submission-gemma`
+- Public writeup: https://halo-memory-proof.lovable.app/writeup#opt-gemma
 
 ## What changed and why
 
@@ -42,7 +43,7 @@ The fast path is opt-in and applies only to packed raw-text offline bakes. H200 
 
 ## Platforms used
 
-Lovable built and iterated Splitframe, the browser-local evidence viewer and writeup. It reads official result JSON for the separate model tracks and keeps a synthetic stress test visibly separate. Lovable did not run the benchmark or generate the measured rates. Its [GitHub repository](https://github.com/zact-ai/splitframe) is connected to Lovable and currently private. Repository visibility and the public demo URL will be finalized before review.
+Lovable built and iterated Splitframe, the browser-local evidence viewer and writeup. It reads official result JSON for the separate model tracks and keeps a synthetic stress test visibly separate. Lovable did not run the benchmark or generate the measured rates. Its public [GitHub repository](https://github.com/zact-ai/splitframe) is connected to Lovable, and the [demo](https://halo-memory-proof.lovable.app) and [writeup](https://halo-memory-proof.lovable.app/writeup#opt-gemma) are open without sign-in.
 
 ## Acknowledgment
 
