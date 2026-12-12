@@ -23,7 +23,7 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: "opt-gemma"
+track: "opt-mistral"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
@@ -54,11 +54,11 @@ base_commit: "f08583f65e4bb927f0f3d61d6d16daaa01ef7824"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "HALO_TEXT_TOKENIZE_BATCHED=1 python scripts/benchmarks/reference/compare.py measure gemma4-26b-a4b-data-processing-cpu16"
+  command: "HALO_TEXT_TOKENIZE_BATCHED=1 python scripts/benchmarks/reference/compare.py measure mistral-small-4-data-processing-cpu16"
   config: "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: "RTX 6000 PRO"
-  minutes: 1.3      # 77 seconds from an empty scratch root and HF cache on RTX 6000 PRO
+  hardware: ""
+  minutes: 2.0      # conservative clean-checkout allowance for the CPU-only row
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -72,20 +72,20 @@ result:
   unit: rows/s
   repeats: 5
   seed: null
-  baseline: 3297.7
-  value: 4018.6
-  conditions: 'reference row gemma4-26b-a4b-data-processing-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map
-    workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 5 interleaved
-    repeats per side, base f08583f65e4bb927f0f3d61d6d16daaa01ef7824, gain 1.2186 (+21.86%): the geometric mean of the speedups
-    of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every
-    repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the
-    head''s warm-up launch: whole sample 46.7/41.4, 41.7. Seconds the head''s median saves in the clock and from launch to
-    exit: whole sample 5.4/5.3. The head''s warm-up launch in the clock over its measured median: whole sample 1.01. CPU seconds
-    in the clock per pinned CPU and second, the median base/head: whole sample 0.59/0.55 by process tree, -/- by cgroup.'
+  baseline: 4371.0
+  value: 5578.2
+  conditions: 'reference row mistral-small-4-data-processing-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map workers
+    on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 5 interleaved repeats
+    per side, base f08583f65e4bb927f0f3d61d6d16daaa01ef7824, gain 1.2762 (+27.62%): the geometric mean of the speedups of
+    the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every repeat:
+    inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the head''s
+    warm-up launch: whole sample 37.9/33.0, 34.0. Seconds the head''s median saves in the clock and from launch to exit: whole
+    sample 5.0/4.9. The head''s warm-up launch in the clock over its measured median: whole sample 1.05. CPU seconds in the
+    clock per pinned CPU and second, the median base/head: whole sample 0.71/0.67 by process tree, -/- by cgroup.'
   points:
   - label: whole sample
-    baseline: 3297.7
-    value: 4018.6
+    baseline: 4371.0
+    value: 5578.2
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
 # ------------------------------------------------------------------------------------------------------------
@@ -161,25 +161,16 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts:
-  - "competition/artifacts/gemma-data-processing-rtx-pro-6000/result.json"
-  - "competition/artifacts/gemma-data-processing-rtx-pro-6000/confirmation-result.json"
-  - "competition/artifacts/gemma-data-processing-rtx-pro-6000/first-driver.log"
-  - "competition/artifacts/gemma-data-processing-rtx-pro-6000/first-launch-evidence.tgz"
-  - "competition/artifacts/gemma-data-processing-rtx-pro-6000/confirmation-driver.log"
-  - "competition/artifacts/gemma-data-processing-rtx-pro-6000/confirmation-launch-evidence.tgz"
-  - "competition/artifacts/gemma-data-processing-h200/three-repeat-result.json"
-  - "competition/artifacts/gemma-data-processing-h200/five-repeat-result.json"
-  - "competition/artifacts/gemma-data-processing-h200/three-repeat-driver.log"
-  - "competition/artifacts/gemma-data-processing-h200/three-repeat-launch-evidence.tgz"
-  - "competition/artifacts/gemma-data-processing-h200/five-repeat-driver.log"
-  - "competition/artifacts/gemma-data-processing-h200/five-repeat-launch-evidence.tgz"
+  - "competition/artifacts/mistral-small-4-data-processing-rtx-pro-6000/result.json"
+  - "competition/artifacts/mistral-small-4-data-processing-rtx-pro-6000/driver.log"
+  - "competition/artifacts/mistral-small-4-data-processing-rtx-pro-6000/launch-evidence.tgz"
 agents:
   - {name: "OpenAI Codex", model: "GPT-6"}
-notes: "Independent five-repeat RTX 6000 PRO confirmation on commit 6395c87f: 3282.0 to 3980.4 rows/s, 1.2128x outside a 2.23% noise margin; every input, packed-batch digest, cold-launch and whole-launch check passed. See the confirmation artifact."
-limitations: "Applies only to packed raw-text offline bakes. H200 comparison runs preserved output but fell within their wide CPU timing noise margins; no H200 gain is claimed."
+notes: "Official five-repeat Mistral Small 4 data-processing comparison on the same frozen patch: 4371.0 to 5578.2 rows/s, 1.2762x outside a 1.28% noise margin; ordered output, input, packed-batch digest, cold-launch and whole-launch checks passed."
+limitations: "Applies only to packed raw-text offline bakes. The CPU-only reference row was measured on an RTX 6000 PRO host class, with 16 pinned CPU workers and no model training on the GPU."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
 extra:
-  model: "google/gemma-4-26B-A4B-it"
-  reference_row: "gemma4-26b-a4b-data-processing-cpu16"
+  model: "mistralai/Mistral-Small-4-119B-2603"
+  reference_row: "mistral-small-4-data-processing-cpu16"
