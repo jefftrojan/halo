@@ -42,7 +42,7 @@ The fast path is opt-in and applies only to packed raw-text offline bakes. H200 
 
 ## Platforms used
 
-Lovable built and iterated Splitframe, the browser-local evidence viewer and writeup. It reads official result JSON for the separate model tracks and keeps a synthetic stress test visibly separate. Lovable did not run the benchmark or generate the measured rates. The public demo URL will be added before final review.
+Lovable built and iterated Splitframe, the browser-local evidence viewer and writeup. It reads official result JSON for the separate model tracks and keeps a synthetic stress test visibly separate. Lovable did not run the benchmark or generate the measured rates. Its [GitHub repository](https://github.com/zact-ai/splitframe) is connected to Lovable and currently private. Repository visibility and the public demo URL will be finalized before review.
 
 ## Acknowledgment
 
