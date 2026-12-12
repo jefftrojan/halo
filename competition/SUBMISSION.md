@@ -9,7 +9,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: google/gemma-4-26B-A4B-it
 - Category (optimization tracks): data-processing
 - Reference row (optimization tracks): gemma4-26b-a4b-data-processing-cpu16
-- Best-use tracks: None claimed yet.
+- Best-use tracks: lovable (Splitframe evidence viewer; public demo URL pending).
 - Team lead: @jefftrojan
 - Branch of the public fork that holds the final code: `submission-gemma`
 
@@ -39,6 +39,10 @@ OpenAI Codex (GPT-6) assisted with the implementation and benchmark orchestratio
 ## Limits
 
 The fast path is opt-in and applies only to packed raw-text offline bakes. H200 runs preserved the output but had wide CPU timing scatter and were scored within noise; their [three-repeat](artifacts/gemma-data-processing-h200/three-repeat-result.json) and [five-repeat](artifacts/gemma-data-processing-h200/five-repeat-result.json) results are included, with no H200 speedup claimed. The SFT step-time experiment was slower and is not part of this candidate.
+
+## Platforms used
+
+Lovable built and iterated Splitframe, the browser-local evidence viewer and writeup. It reads official result JSON for the separate model tracks and keeps a synthetic stress test visibly separate. Lovable did not run the benchmark or generate the measured rates. The public demo URL will be added before final review.
 
 ## Acknowledgment
 
