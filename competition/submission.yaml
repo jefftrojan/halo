@@ -57,7 +57,7 @@ run:
   command: "HALO_TEXT_TOKENIZE_BATCHED=1 python scripts/benchmarks/reference/compare.py measure gemma4-26b-a4b-data-processing-cpu16"
   config: "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: "RTX 6000 PRO"
+  hardware: ""
   minutes: 1.3      # 77 seconds from an empty scratch root and HF cache on RTX 6000 PRO
 
 # ------------------------------------------------------------------------------------------------------------

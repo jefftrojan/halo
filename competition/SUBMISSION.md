@@ -11,7 +11,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Reference row (optimization tracks): gemma4-26b-a4b-data-processing-cpu16
 - Best-use tracks: None claimed yet.
 - Team lead: @jefftrojan
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Branch of the public fork that holds the final code: `submission-gemma`
 
 ## What changed and why
 
@@ -29,7 +29,7 @@ An independent five-repeat run on the same hardware and final code confirmed **3
 HALO_TEXT_TOKENIZE_BATCHED=1 python scripts/benchmarks/reference/compare.py measure gemma4-26b-a4b-data-processing-cpu16
 ```
 
-The reference row prepares data on CPU with 16 pinned workers; the manifest allocates one RTX 6000 PRO node. From an empty scratch root and HF cache, the head command took 1.3 minutes, including the public tokenizer and dataset download. The same command on the base produced the same packed-batch digest.
+The reference row prepares data on CPU with 16 pinned workers. Our measurements used the CPUs of an RTX 6000 PRO host; no model weights or GPU computation entered the preparation clock. The CPU-only row leaves `run.hardware` empty in the manifest. From an empty scratch root and HF cache on that host, the head command took 1.3 minutes, including the public tokenizer and dataset download. The same command on the base produced the same packed-batch digest.
 
 ## What it builds on
 
