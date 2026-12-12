@@ -1,0 +1,52 @@
+[compare] scratch root /tmp/halo-gpt-oss-five-reference (from --root)
+[compare] gpt-oss-20b-data-processing-cpu16: 10 measured launches and 2 discarded warm-up launches, each a cold data-processing run over the whole sample on 16 pinned CPUs. A launch an earlier run of the same base, head and kit finished is read back.
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+{
+ "repo": "HuggingFaceFW/fineweb-edu",
+ "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+ "file": "sample/10BT/000_00000.parquet",
+ "rows": 100000,
+ "columns": [
+  "id",
+  "text"
+ ],
+ "file_sha256": "6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf",
+ "text_sha256": "387c4828c71b4461d730216b73216f3bd748445a3dada02bd49e5a1d554933c5"
+}
+
+Downloading bytes:           |  0.00B            [A
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s][A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 27.9MB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 27.9MB            [A
+Reconstructing (incomplete total...):   0%|          | 1.81kB / 27.9MB            [A
+Reconstructing (incomplete total...):   0%|          | 38.2kB / 27.9MB            [A
+Reconstructing (incomplete total...):   0%|          | 38.3kB / 27.9MB            [A
+Reconstructing (incomplete total...):   0%|          | 55.1kB / 27.9MB            [A
+Reconstructing (incomplete total...):   0%|          | 55.2kB / 27.9MB            [A
+Reconstructing (incomplete total...):   0%|          | 68.3kB / 27.9MB            [A
+Reconstructing (incomplete total...):   0%|          | 68.6kB / 27.9MB            [AFetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 22.19it/s]
+
+Downloading bytes: ██████████| 7.36MB,   ???B/s  [A
+Download complete: ██████████| 7.36MB,   ???B/s  [A
+Reconstruction complete: 100%|██████████| 27.9MB / 27.9MB,   ???B/s               [A[compare] gpt-oss-20b-data-processing-cpu16 whole sample head in /tmp/halo-gpt-oss-five-reference/compare/sample/warm-up-head
+Download complete: ██████████| 7.36MB,   ???B/s  
+Reconstruction complete: 100%|██████████| 27.9MB / 27.9MB,   ???B/s  
+[compare] gpt-oss-20b-data-processing-cpu16 whole sample base in /tmp/halo-gpt-oss-five-reference/compare/sample/warm-up-base
+[compare] gpt-oss-20b-data-processing-cpu16 whole sample base in /tmp/halo-gpt-oss-five-reference/compare/sample/base-1
+[compare] gpt-oss-20b-data-processing-cpu16 whole sample head in /tmp/halo-gpt-oss-five-reference/compare/sample/head-1
+[compare] gpt-oss-20b-data-processing-cpu16 whole sample head in /tmp/halo-gpt-oss-five-reference/compare/sample/head-2
+[compare] gpt-oss-20b-data-processing-cpu16 whole sample base in /tmp/halo-gpt-oss-five-reference/compare/sample/base-2
+[compare] gpt-oss-20b-data-processing-cpu16 whole sample base in /tmp/halo-gpt-oss-five-reference/compare/sample/base-3
+[compare] gpt-oss-20b-data-processing-cpu16 whole sample head in /tmp/halo-gpt-oss-five-reference/compare/sample/head-3
+[compare] gpt-oss-20b-data-processing-cpu16 whole sample head in /tmp/halo-gpt-oss-five-reference/compare/sample/head-4
+[compare] gpt-oss-20b-data-processing-cpu16 whole sample base in /tmp/halo-gpt-oss-five-reference/compare/sample/base-4
+[compare] gpt-oss-20b-data-processing-cpu16 whole sample base in /tmp/halo-gpt-oss-five-reference/compare/sample/base-5
+[compare] gpt-oss-20b-data-processing-cpu16 whole sample head in /tmp/halo-gpt-oss-five-reference/compare/sample/head-5
+gpt-oss-20b-data-processing-cpu16: base f08583f65e4b, head 830fd196533b
+CPU only: 16 map workers on CPUs 0-15
+point                          base rows/s         head rows/s  speedup  checks
+whole sample                       4,015.3             5,078.7    1.265  inputs ok, batch_digests ok, cold_launches ok, whole_launch ok
+gain (geometric mean over 1 of 1 points): 1.265 (+26.5%, 1 points outside noise)
+[compare] wrote /tmp/halo-gpt-oss-five-reference/compare/result.json
