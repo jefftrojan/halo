@@ -6,9 +6,10 @@
 - Model: mistralai/Mistral-Small-4-119B-2603
 - Category: data-processing
 - Reference row: mistral-small-4-data-processing-cpu16
-- Best-use tracks: None claimed yet.
+- Best-use tracks: None.
 - Team lead: @jefftrojan
 - Branch of the public fork that holds the final code: submission-mistral
+- Public writeup: https://halo-memory-proof.lovable.app/writeup#opt-mistral
 
 ## What changed and why
 
