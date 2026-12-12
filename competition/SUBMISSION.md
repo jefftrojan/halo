@@ -1,47 +1,39 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
-
 ## Track
 
-- Track: opt-gemma
-- Model: google/gemma-4-26B-A4B-it
-- Category (optimization tracks): data-processing
-- Reference row (optimization tracks): gemma4-26b-a4b-data-processing-cpu16
+- Track: opt-meta
+- Model: meta-models/Muse-Glimmer-30B
+- Category: data-processing
+- Reference row: muse-glimmer-30b-data-processing-cpu16
 - Best-use tracks: None claimed yet.
 - Team lead: @jefftrojan
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Branch of the public fork that holds the final code: submission-meta
 
 ## What changed and why
 
-Packed raw-text preparation now tokenizes documents in batches and drops rejected documents in the same `Dataset.map` pass. This removes a separate corpus-wide filter. The row and batch paths share EOS and truncation logic, while packed token and document-length digests remain identical to the base.
+Packed raw-text preparation now tokenizes documents in batches and drops rejected documents in the same `Dataset.map` pass. This removes a separate corpus-wide filter. The row and batch paths share EOS and truncation logic, preserving the exact ordered packed output.
 
 ## Result
 
-On RTX 6000 PRO hardware, the Gemma 4 data-processing reference row ran at **3,297.7 → 4,018.6 input rows/s** (1.2186×, +21.86%). Five interleaved repeats per side used 16 pinned CPU workers and the complete FineWeb Edu `sample-10BT` text sample. The official kit judged the whole-sample point outside noise; input, packed-batch digest, cold-launch, and whole-launch checks passed. The committed [result.json](artifacts/gemma-data-processing-rtx-pro-6000/result.json) contains every repeat.
-
-An independent five-repeat run on the same hardware and final code confirmed **3,282.0 → 3,980.4 rows/s** (1.2128×), outside a 2.23% noise margin, with all checks passing. Its [confirmation result](artifacts/gemma-data-processing-rtx-pro-6000/confirmation-result.json) is included. The manifest also lists the driver logs and archived launch logs and recordings for both runs.
+The official Muse Glimmer 30B data-processing reference row ran at **4,021.1 → 4,985.0 input rows/s** (1.2397×, +23.97%). Five interleaved repeats per side used 16 pinned CPU workers and the complete FineWeb Edu `sample-10BT` text sample. The official kit judged the whole-sample point outside its 3.62% noise margin. The input, packed-batch digest, cold-launch, and whole-launch checks passed on every repeat. The [result](artifacts/muse-glimmer-30b-data-processing-rtx-pro-6000/result.json), [driver log](artifacts/muse-glimmer-30b-data-processing-rtx-pro-6000/driver.log), and [launch evidence](artifacts/muse-glimmer-30b-data-processing-rtx-pro-6000/launch-evidence.tgz) are included.
 
 ## How to reproduce
 
 ```bash
-HALO_TEXT_TOKENIZE_BATCHED=1 python scripts/benchmarks/reference/compare.py measure gemma4-26b-a4b-data-processing-cpu16
+HALO_TEXT_TOKENIZE_BATCHED=1 python scripts/benchmarks/reference/compare.py measure muse-glimmer-30b-data-processing-cpu16
 ```
 
-The reference row prepares data on CPU with 16 pinned workers; the manifest allocates one RTX 6000 PRO node. From an empty scratch root and HF cache, the head command took 1.3 minutes, including the public tokenizer and dataset download. The same command on the base produced the same packed-batch digest.
+The row uses 16 CPU workers pinned to CPUs 0–15. The measured host class was RTX 6000 PRO, but the row performs CPU data preparation and does not train on the GPU. A clean no-token base/head reproduction produced identical ordered packed-batch digests (https://huggingface.co/jobs/trojan0x/6b1d373883f78225c4a11206).
 
 ## What it builds on
 
-Nothing beyond the Halo base and its existing Hugging Face tokenizer and dataset preparation pipeline.
-OpenAI Codex (GPT-6) assisted with the implementation and benchmark orchestration.
+Nothing beyond the Halo base and its existing Hugging Face tokenizer and dataset preparation pipeline. OpenAI Codex (GPT-6) assisted with the implementation and benchmark orchestration.
 
 ## Limits
 
-The fast path is opt-in and applies only to packed raw-text offline bakes. H200 runs preserved the output but had wide CPU timing scatter and were scored within noise; their [three-repeat](artifacts/gemma-data-processing-h200/three-repeat-result.json) and [five-repeat](artifacts/gemma-data-processing-h200/five-repeat-result.json) results are included, with no H200 speedup claimed. The SFT step-time experiment was slower and is not part of this candidate.
+The fast path is opt-in and applies only to packed raw-text offline bakes. The separate Gemma result uses the same code but has its own evidence and submission branch.
 
 ## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
 - Rules read and accepted by: @jefftrojan, 2026-12-04
