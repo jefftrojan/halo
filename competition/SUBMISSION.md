@@ -6,9 +6,10 @@
 - Model: meta-models/Muse-Glimmer-30B
 - Category: data-processing
 - Reference row: muse-glimmer-30b-data-processing-cpu16
-- Best-use tracks: None claimed yet.
+- Best-use tracks: None.
 - Team lead: @jefftrojan
 - Branch of the public fork that holds the final code: submission-meta
+- Public writeup: https://halo-memory-proof.lovable.app/writeup#opt-meta
 
 ## What changed and why
 
