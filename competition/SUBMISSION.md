@@ -6,9 +6,10 @@
 - Model: Qwen/Qwen3-4B-Instruct-2507
 - Category: data-processing
 - Reference row: qwen3-4b-data-processing-cpu16
-- Best-use tracks: None claimed yet.
+- Best-use tracks: None.
 - Team lead: @jefftrojan
 - Branch of the public fork that holds the final code: submission-hf
+- Public writeup: https://halo-memory-proof.lovable.app/writeup#opt-hf
 
 ## What changed and why
 
